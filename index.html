@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Board</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2 class="sidebar-title">Projects</h2>
+
+        <form id="project-form" class="project-form" novalidate>
+          <input
+            type="text"
+            id="project-name-input"
+            class="project-input"
+            placeholder="New project name (3-30 chars)"
+            maxlength="30"
+          />
+          <button type="submit" id="create-project-btn" class="btn btn-primary">
+            Create
+          </button>
+          <p id="project-error" class="error-text hidden" role="alert"></p>
+        </form>
+
+        <ul id="project-list" class="project-list"></ul>
+        <p id="projects-empty-state" class="empty-text hidden">
+          No projects yet.
+        </p>
+      </aside>
+
+      <main id="workspace" class="workspace">
+        <header class="workspace-header">
+          <div class="workspace-title-group">
+            <h1 id="active-project-title" class="workspace-title">
+              Select a project
+            </h1>
+            <div class="project-actions">
+              <button
+                type="button"
+                id="rename-project-btn"
+                class="btn btn-secondary"
+                disabled
+              >
+                Rename Project
+              </button>
+              <button
+                type="button"
+                id="delete-project-btn"
+                class="btn btn-danger"
+                disabled
+              >
+                Delete Project
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="open-ticket-modal-btn"
+            class="btn btn-primary"
+            disabled
+          >
+            New Ticket
+          </button>
+        </header>
+
+        <section class="toolbar">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search tickets by title or description..."
+            disabled
+          />
+
+          <div id="priority-filters" class="priority-filters">
+            <button
+              type="button"
+              class="filter-btn active"
+              data-priority="All"
+              disabled
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-priority="High"
+              disabled
+            >
+              High
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-priority="Medium"
+              disabled
+            >
+              Medium
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-priority="Low"
+              disabled
+            >
+              Low
+            </button>
+          </div>
+        </section>
+
+        <section class="summary-bar">
+          <span id="ticket-count" class="summary-text">0 tickets</span>
+          <span id="completion-summary" class="summary-text"
+            >0 of 0 tickets completed</span
+          >
+        </section>
+
+        <section id="tickets-container" class="tickets-container"></section>
+        <p id="tickets-empty-state" class="empty-text">
+          Select or create a project to view tickets.
+        </p>
+      </main>
+    </div>
+
+    <div
+      id="ticket-modal-backdrop"
+      class="modal-backdrop hidden"
+      aria-hidden="true"
+    >
+      <div
+        id="ticket-modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ticket-modal-title"
+      >
+        <div class="modal-header">
+          <h2 id="ticket-modal-title" class="modal-title">Create ticket</h2>
+          <button
+            type="button"
+            id="close-ticket-modal-btn"
+            class="icon-btn"
+            aria-label="Close modal"
+          >
+            x
+          </button>
+        </div>
+
+        <form id="ticket-form" class="ticket-form" novalidate>
+          <div class="field">
+            <label for="ticket-title-input" class="field-label">Title</label>
+            <input
+              type="text"
+              id="ticket-title-input"
+              class="field-input"
+              maxlength="60"
+            />
+          </div>
+
+          <div class="field">
+            <label for="ticket-description-input" class="field-label"
+              >Description</label
+            >
+            <textarea
+              id="ticket-description-input"
+              class="field-textarea"
+              rows="4"
+              maxlength="300"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="ticket-priority-select" class="field-label"
+              >Priority</label
+            >
+            <select id="ticket-priority-select" class="field-select">
+              <option value="">Select priority</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <p id="ticket-error" class="error-text hidden" role="alert"></p>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              id="cancel-ticket-btn"
+              class="btn btn-secondary"
+            >
+              Cancel
+            </button>
+            <button type="submit" id="save-ticket-btn" class="btn btn-primary">
+              Create ticket
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
